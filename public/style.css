@@ -75,3 +75,26 @@
 .player-chip .streetcar{width:54px!important;height:22px!important}
 .car .streetcar{width:92px!important;height:36px!important}
 .podium-car .streetcar{width:115px!important;height:44px!important}
+
+/* v12.1 FIX: anchor the car's visual CENTER to the exact race percentage.
+   Previous width:1px caused translateX(-50%) to shift only half a pixel,
+   leaving the full sprite to the right of the percentage position. */
+.track .car{
+  width:92px !important;
+  height:36px !important;
+  transform:translateX(-50%) !important;
+  display:block !important;
+  line-height:0 !important;
+}
+.track .car .streetcar{
+  display:block !important;
+  width:92px !important;
+  height:36px !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+}
+@media (max-width:600px){
+  .track .car{width:72px !important;height:30px !important;}
+  .track .car .streetcar{width:72px !important;height:30px !important;}
+}
