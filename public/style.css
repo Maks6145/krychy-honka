@@ -13,3 +13,65 @@
 .streetcar{object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 3px #0009)}
 .car .streetcar{object-fit:contain}
 .car-preview .streetcar{height:auto;max-height:100px}
+
+/* v8.1 sprite sizing fix */
+.streetcar{
+  display:inline-block !important;
+  width:220px !important;
+  height:84px !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  vertical-align:middle;
+  image-rendering:pixelated;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+.car-preview .streetcar,
+#selectedCarPreview .streetcar{
+  width:min(100%,280px) !important;
+  height:96px !important;
+}
+.player-chip .streetcar{
+  width:64px !important;
+  height:26px !important;
+}
+.car{
+  width:1px;
+  height:1px;
+  top:-28px !important;
+  overflow:visible !important;
+  font-size:0 !important;
+}
+.car .streetcar{
+  width:118px !important;
+  height:46px !important;
+  max-width:none !important;
+}
+.podium-car .streetcar{
+  width:150px !important;
+  height:58px !important;
+}
+
+/* v10: varied side-view vehicle sprites */
+.streetcar{display:inline-block!important;width:230px!important;height:86px!important;max-width:none!important;max-height:none!important;object-fit:contain!important;vertical-align:middle;image-rendering:auto;opacity:1!important;visibility:visible!important}
+.car-preview .streetcar,#selectedCarPreview .streetcar{width:min(100%,300px)!important;height:100px!important}
+.player-chip .streetcar{width:70px!important;height:28px!important}
+.car{width:1px;height:1px;top:-34px!important;overflow:visible!important;font-size:0!important}
+.car .streetcar{width:130px!important;height:50px!important;max-width:none!important}
+.podium-car .streetcar{width:160px!important;height:60px!important}
+
+/* v11 expanded vehicle library */
+.streetcar{display:inline-block!important;width:230px!important;height:86px!important;max-width:none!important;max-height:none!important;object-fit:contain!important;vertical-align:middle;image-rendering:pixelated;opacity:1!important;visibility:visible!important}
+.car-preview .streetcar,#selectedCarPreview .streetcar{width:min(100%,300px)!important;height:100px!important}
+.player-chip .streetcar{width:70px!important;height:28px!important}
+.car{width:1px;height:1px;top:-34px!important;overflow:visible!important;font-size:0!important}
+.car .streetcar{width:130px!important;height:50px!important;max-width:none!important}
+.podium-car .streetcar{width:160px!important;height:60px!important}
+
+/* v11.1: more compact cars; correct side-profile sprites */
+.streetcar{width:170px!important;height:64px!important}
+.car-preview .streetcar,#selectedCarPreview .streetcar{width:min(100%,220px)!important;height:72px!important}
+.player-chip .streetcar{width:54px!important;height:22px!important}
+.car .streetcar{width:92px!important;height:36px!important}
+.podium-car .streetcar{width:115px!important;height:44px!important}
