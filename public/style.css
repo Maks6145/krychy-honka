@@ -8,3 +8,8 @@
 @media(max-width:600px){.qr{width:180px;height:180px}.qr img{width:172px;height:172px}.host-top{align-items:center}.streetcar{width:145px;height:60px}.car .streetcar{width:86px;height:36px}.player-progress{font-size:30px}}
 
 .creator-card{margin-top:24px;padding:16px;border:1px solid #39445a;border-radius:16px;background:linear-gradient(135deg,#202a3c,#101521);display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:620px}.creator-card>div{display:flex;flex-direction:column;gap:7px}.creator-kicker{font-size:10px;letter-spacing:2px;color:#ff6680;font-weight:900}.creator-card strong{font-size:16px;letter-spacing:.5px}.creator-card a{color:#ff8095;font-weight:800;text-decoration:none}.creator-card small{color:#9da8ba;font-size:11px}.creator-card img{display:block;width:150px;height:150px;object-fit:contain;background:#fff;border-radius:10px;padding:5px}.creator-card>a{flex:none}@media(max-width:600px){.creator-card{max-width:none;padding:12px}.creator-card img{width:124px;height:124px}.creator-card strong{font-size:13px}.creator-card small{font-size:10px}}
+
+/* Real side-profile car sprites from the supplied asset packs */
+.streetcar{object-fit:contain;image-rendering:auto;filter:drop-shadow(0 3px 3px #0009)}
+.car .streetcar{object-fit:contain}
+.car-preview .streetcar{height:auto;max-height:100px}
