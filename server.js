@@ -18,7 +18,7 @@ function emitState(room,r) { io.to(room).emit('race-state',{players:publicPlayer
 function finishRace(room,r) {
   if (!r || !r.started) return;
   r.started=false; clearTimeout(r.timer);
-  const ranked=publicPlayers(r);
+  const ranked=publicPlayers(r).sort((a,b)=>b.progress-a.progress || a.name.localeCompare(b.name,'uk'));
   io.to(room).emit('race-finished',{top:ranked.slice(0,3),players:ranked});
 }
 const cleanup=setInterval(()=>{const now=Date.now();for(const [id,r] of rooms){if(now-r.createdAt>ROOM_TTL){io.to(id).emit('room-closed');rooms.delete(id);}}},60000);
@@ -53,8 +53,8 @@ io.on('connection', socket => {
     const now=Date.now(); if(now-p.lastAt<150)return; p.lastAt=now;
     const level=Math.max(0,Math.min(1,Number(raw)||0));
     // Server-side rate limit and bounded progress per sample.
-    if(level>0.012){const effort=Math.max(0,Math.min(1,(level-0.012)/0.48));p.progress=Math.min(FINISH,p.progress+0.055+effort*0.13);}
-    if(p.progress>=FINISH){p.progress=FINISH;p.finished=true;}
+    if(level>0.012){const effort=Math.max(0,Math.min(1,(level-0.012)/0.48));p.progress=Math.min(FINISH,p.progress+0.075+effort*0.18);}
+    if(p.progress>=FINISH){p.progress=FINISH;p.finished=true;finishRace(room,r);return;}
     emitState(room,r);
   });
   socket.on('stop-race',()=>{const room=socket.data.room,r=rooms.get(room);if(r&&r.host===socket.id)finishRace(room,r);});
