@@ -1,18 +1,6 @@
-<!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>КРИЧИ — ГОНКА</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="wrap">
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><title>КРИЧИ — ГОНКА</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap">
 <header><div class="logo">КРИЧИ<span> — ГОНКА</span></div><div class="tag">ГОЛОСНІШЕ — ШВИДШЕ!</div></header>
-<section id="home" class="panel">
-<h1>Запускаємо гонку?</h1><p>Створи кімнату як ведучий або приєднайся до друзів.</p>
-<div class="actions"><button id="hostBtn">Я ВЕДУЧИЙ</button><button class="secondary" id="joinBtn">Я ГРАВЕЦЬ</button></div>
-<div id="joinForm" class="hidden"><input id="roomInput" placeholder="КОД КІМНАТИ" maxlength="4"><input id="nameInput" placeholder="Твоє ім'я" maxlength="24"><button id="joinSubmit">ПРИЄДНАТИСЯ</button></div>
-<p id="error" class="error"></p></section>
-<section id="host" class="panel hidden"><div class="row"><div><div class="muted">КОД КІМНАТИ</div><div id="roomCode" class="roomcode">----</div></div><div id="qr" class="qr">QR<br>КОД</div></div>
-<p>Нехай учасники відкриють посилання та введуть код кімнати.</p><div id="playerCount" class="muted">Гравців: 0</div><div id="hostPlayers" class="players"></div>
-<button id="startBtn">СТАРТ ГОНКИ</button><button id="stopBtn" class="secondary hidden">ЗАВЕРШИТИ</button><div id="hostBoard" class="race"></div></section>
-<section id="player" class="panel hidden"><div class="muted">ТИ В ГОНЦІ</div><h1 id="playerName">Гравець</h1><p id="playerStatus">Очікуємо старту ведучого…</p>
-<button id="micBtn">УВІМКНУТИ МІКРОФОН</button><div class="meter"><div id="meterFill"></div></div><div class="hint">Кричи, смійся або вигукуй: «ЖУЛІК, НЕ ВОРУЙ!»</div><div id="playerBoard" class="race"></div></section>
-<section id="results" class="panel"><h2>🏁 РЕЙТИНГ ГОНКИ</h2><div id="ranking">Після старту тут з'являться результати.</div></section>
-<footer>КРИЧИ — ГОНКА · Українська версія</footer></main>
-<script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
+<section id="home" class="panel"><h1>Запускаємо гонку?</h1><p>Створи кімнату як ведучий або приєднайся до друзів.</p><div class="actions"><button id="hostBtn">Я ВЕДУЧИЙ</button><button class="secondary" id="joinBtn">Я ГРАВЕЦЬ</button></div><div id="joinForm" class="hidden"><input id="roomInput" placeholder="КОД КІМНАТИ" maxlength="6"><input id="nameInput" placeholder="Твоє ім’я" maxlength="24"><button id="joinSubmit">ПРИЄДНАТИСЯ</button></div><p id="error" class="error"></p></section>
+<section id="host" class="panel hidden"><div class="row"><div><div class="muted">КОД КІМНАТИ</div><div id="roomCode" class="roomcode">------</div></div><div id="qr" class="qr">QR<br>КОД</div></div><p>Учасники сканують QR-код або відкривають посилання та вводять код кімнати.</p><div id="playerCount" class="muted">Гравців: 0 / 150</div><div id="hostPlayers" class="players"></div><div class="host-actions"><button id="startBtn" disabled>СТАРТ ГОНКИ</button><button id="stopBtn" class="secondary hidden">ЗАВЕРШИТИ</button></div><div id="raceInfo" class="race-info">Фініш — 100%. Тривалість заїзду — до 45 секунд.</div><div id="hostBoard" class="race"></div><section id="podium" class="podium hidden"></section></section>
+<section id="player" class="panel hidden"><div class="muted">ТИ В ГОНЦІ</div><h1 id="playerName">Гравець</h1><p id="playerStatus">Очікуємо старту ведучого…</p><button id="micBtn">УВІМКНУТИ МІКРОФОН</button><div class="meter"><div id="meterFill"></div></div><div class="hint">Кричи якомога голосніше — доведи свою машинку до фінішу!</div><div id="myProgress" class="progress-text">0% до фінішу</div><div id="playerBoard" class="race"></div><section id="playerPodium" class="podium hidden"></section></section>
+<section id="results" class="panel"><h2>🏁 РЕЙТИНГ ГОНКИ</h2><div id="ranking">Після старту тут з’являться результати.</div></section><footer>КРИЧИ — ГОНКА · Українська версія</footer></main><script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
