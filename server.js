@@ -36,7 +36,7 @@ io.on('connection', socket => {
     if(r.started)return socket.emit('join-error','Гонка вже почалася. Дочекайся наступного заїзду.');
     if(r.players.size>=50)return socket.emit('join-error','У кімнаті вже 50 учасників.');
     const selectedCar=CARS.find(c=>c.id===Number(carId))||CARS[r.players.size%CARS.length];
-    const player={id:socket.id,name:String(name||'Гравець').trim().slice(0,24)||'Гравець',progress:0,car:selectedCar.emoji,carId:selectedCar.id,number:selectedCar.number,team:selectedCar.team,color:selectedCar.color,lastAt:0,finished:false};
+    const player={id:socket.id,name:String(name||'Гравець').trim().slice(0,24)||'Гравець',progress:0,car:selectedCar.emoji,carId:selectedCar.id,number:selectedCar.number,team:selectedCar.team,color:selectedCar.color,model:selectedCar.model,lastAt:0,finished:false};
     r.players.set(socket.id,player);socket.join(room);socket.data.room=room;socket.data.role='player';
     socket.emit('joined',{room,name:player.name});io.to(r.host).emit('players',publicPlayers(r));emitState(room,r);
   });
@@ -50,10 +50,10 @@ io.on('connection', socket => {
   socket.on('volume',raw=>{
     const room=socket.data.room,r=rooms.get(room);if(!r||!r.started||socket.data.role!=='player')return;
     const p=r.players.get(socket.id);if(!p||p.finished)return;
-    const now=Date.now(); if(now-p.lastAt<220)return; p.lastAt=now;
+    const now=Date.now(); if(now-p.lastAt<150)return; p.lastAt=now;
     const level=Math.max(0,Math.min(1,Number(raw)||0));
     // Server-side rate limit and bounded progress per sample.
-    if(level>0.045){const effort=Math.max(0,Math.min(1,(level-0.045)/0.42));p.progress=Math.min(FINISH,p.progress+0.015+effort*0.105);}
+    if(level>0.012){const effort=Math.max(0,Math.min(1,(level-0.012)/0.48));p.progress=Math.min(FINISH,p.progress+0.055+effort*0.13);}
     if(p.progress>=FINISH){p.progress=FINISH;p.finished=true;}
     emitState(room,r);
   });
